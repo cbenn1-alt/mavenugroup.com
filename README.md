@@ -187,3 +187,162 @@ A recorded policy-publication URL pair is not counted without both privacy and t
 ## v116 — approval-reference quality
 
 Run `python operations/test_approval_reference_quality_v116.py`. Generic statuses such as `approved` are not review artifacts, and case/Unicode-equivalent approval references cannot support two separate legal approvals. Local production evidence remains self-reported and `NO-GO`.
+[Mavenu_v116_PRODUCTION_EVIDENCE_ASSESSMENT.json](https://github.com/user-attachments/files/32975620/Mavenu_v116_PRODUCTION_EVIDENCE_ASSESSMENT.json)
+
+{
+  "coverage": {
+    "form:contact": {
+      "evidence_status": "incomplete",
+      "expected_count": 4,
+      "missing_fields": [
+        "netlify_submission_reference",
+        "highlevel_record_reference",
+        "fields_reconciled",
+        "consent_verified"
+      ],
+      "recorded_count": 0
+    },
+    "form:enterprise-review": {
+      "evidence_status": "incomplete",
+      "expected_count": 4,
+      "missing_fields": [
+        "netlify_submission_reference",
+        "highlevel_record_reference",
+        "fields_reconciled",
+        "consent_verified"
+      ],
+      "recorded_count": 0
+    },
+    "form:proposal-request": {
+      "evidence_status": "incomplete",
+      "expected_count": 4,
+      "missing_fields": [
+        "netlify_submission_reference",
+        "highlevel_record_reference",
+        "fields_reconciled",
+        "consent_verified"
+      ],
+      "recorded_count": 0
+    },
+    "form:revenue-review": {
+      "evidence_status": "incomplete",
+      "expected_count": 4,
+      "missing_fields": [
+        "netlify_submission_reference",
+        "highlevel_record_reference",
+        "fields_reconciled",
+        "consent_verified"
+      ],
+      "recorded_count": 0
+    },
+    "highlevel_delivery": {
+      "evidence_status": "incomplete",
+      "expected_count": 4,
+      "missing_fields": [
+        "contact",
+        "enterprise-review",
+        "proposal-request",
+        "revenue-review"
+      ],
+      "recorded_count": 0
+    },
+    "legal_disclosures": {
+      "evidence_status": "incomplete",
+      "expected_count": 3,
+      "missing_fields": [
+        "privacy_approval_reference",
+        "terms_approval_reference",
+        "published_policy_urls"
+      ],
+      "recorded_count": 0
+    },
+    "manual_accessibility": {
+      "evidence_status": "incomplete",
+      "expected_count": 4,
+      "missing_fields": [
+        "test_environment",
+        "keyboard_review",
+        "screen_reader_review",
+        "reviewer_reference"
+      ],
+      "recorded_count": 0
+    },
+    "netlify_deployment": {
+      "evidence_status": "incomplete",
+      "expected_count": 5,
+      "missing_fields": [
+        "deploy_id",
+        "production_url",
+        "dns_tls_checked",
+        "public_routes_checked",
+        "netlify_forms_detected"
+      ],
+      "recorded_count": 0
+    }
+  },
+  "decision": "NO-GO",
+  "expected_count": 32,
+  "needs_independent_review": true,
+  "note": "Recorded fields are not independently authenticated. This assessment cannot approve launch.",
+  "recorded_count": 0,
+  "release": "v116",
+  "schema_issues": [],
+  "scope": "self_reported_inventory_completeness_only"
+}
+
+[v116_RELEASE_NOTES.md](https://github.com/user-attachments/files/32975635/v116_RELEASE_NOTES.md)
+# Mavenu.co — v116 release notes
+
+## Legal approval reference quality
+
+The read-only production evidence assessor now withholds legal approval evidence credit when the reference is a bare status word (for example `approved`, `yes`, or `reviewed`). Approval reference collisions are evaluated after Unicode NFKC normalization, trimming and case folding, so `Review-101` and `review-101` cannot represent independent Privacy and Terms approvals. Policy publication evidence remains dependent on *both* usable approval references. The assessment remains NO-GO and never independently authenticates legal review or publication.
+
+Run `python operations/test_approval_reference_quality_v116.py`. Historical v115 notes remain archival and the public site remains unchanged.
+
+## Release gate
+
+Live Netlify deployment, actual legal approval, four Netlify→HighLevel end-to-end tests, and manual accessibility signoff remain unverified.
+
+[Mavenu_v116_LAUNCH_READINESS.json](https://github.com/user-attachments/files/32975642/Mavenu_v116_LAUNCH_READINESS.json)
+
+{
+  "decision": "NO-GO",
+  "external_gates": {
+    "highlevel_delivery": {
+      "required_evidence": "Four consented, end-to-end Netlify-to-HighLevel test submissions and field reconciliation",
+      "status": "unverified"
+    },
+    "legal_disclosures": {
+      "required_evidence": "Approved, published Privacy Policy and Terms",
+      "status": "unverified"
+    },
+    "manual_accessibility": {
+      "required_evidence": "Real-browser keyboard and assistive-technology inspection",
+      "status": "unverified"
+    },
+    "netlify_deployment": {
+      "required_evidence": "Actual public Netlify deployment, DNS/TLS and live response inspection",
+      "status": "unverified"
+    }
+  },
+  "local_evidence": {
+    "archive_attestation": "Mavenu_co_Website_v116_ATTESTATION.json",
+    "checks": "failed",
+    "deployment_zip": "Mavenu_co_Website_v116_PUBLIC_DEPLOY.zip",
+    "issues": [
+      "unreadable or malformed handoff: [Errno 2] No such file or directory: '/mnt/data/Mavenu_v116_CI_HANDOFF'"
+    ],
+    "portable_handoff": "Mavenu_v116_CI_HANDOFF",
+    "rehearsal": "Mavenu_v116_local_rehearsal.json"
+  },
+  "local_validation": "failed",
+  "note": "This report never grants launch approval. A human must review independent production evidence.",
+  "release": "v116",
+  "scope": "local_package_only"
+}
+
+[v116_GO_LIVE_GATE.md](https://github.com/user-attachments/files/32975645/v116_GO_LIVE_GATE.md)
+
+# Mavenu.co — v116 go-live gate
+
+**NO-GO / local validation only.** Before authorizing launch, obtain actual Netlify deployment evidence, production DNS/TLS and route checks, separately attributable Privacy and Terms approval records, confirmation of live policy publication, consented test submissions for all four forms with reconciled HighLevel contacts, and a manual keyboard/screen-reader review. Record real references in the production evidence inventory and have an authorized reviewer inspect them. Neither static audits nor populated fields authorize launch.
