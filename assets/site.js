@@ -1,3 +1,191 @@
+
+/* Mavenu structured data graph: one canonical, page-aware JSON-LD graph per indexable page. */
+(()=>{'use strict';
+  const oldSchemaNodes=Array.from(document.querySelectorAll('script[type="application/ld+json"]'));
+  oldSchemaNodes.forEach(node=>node.remove());
+  const robotsNode=document.querySelector('meta[name="robots"]');
+  const robotsValue=robotsNode?(robotsNode.content||robotsNode.getAttribute('content')||''):'';
+  if(/\bnoindex\b/i.test(robotsValue))return;
+
+  const canonicalNode=document.querySelector('link[rel="canonical"]');
+  let canonicalUrl;
+  try{canonicalUrl=new URL(canonicalNode?canonicalNode.href:location.href);}catch(e){return;}
+  canonicalUrl.hash='';
+  canonicalUrl.search='';
+  const pageUrl=canonicalUrl.href;
+  const siteUrl=canonicalUrl.origin;
+  const path=canonicalUrl.pathname==='/'?'/':(canonicalUrl.pathname.endsWith('/')?canonicalUrl.pathname:canonicalUrl.pathname+'/');
+  const orgId=siteUrl+'/#organization';
+  const websiteId=siteUrl+'/#website';
+  const pageId=pageUrl+'#webpage';
+  const cleanText=value=>(value||'').replace(/\s+/g,' ').trim();
+  const descriptionNode=document.querySelector('meta[name="description"]');
+  const pageDescription=descriptionNode?cleanText(descriptionNode.content):'';
+  const orgDescription='Managed AI revenue operations for home-service companies.';
+  const labels={
+    '/':'Home','/about/':'About Mavenu','/contact/':'Contact Mavenu','/how-it-works/':'How It Works',
+    '/faq/':'Frequently Asked Questions','/solutions/':'Solutions','/industries/':'Industries',
+    '/resources/':'Resources & Tools','/revenue-opportunity/':'Revenue Opportunity Calculator',
+    '/workflow-demo/':'Workflow Demo','/revenue-review/':'Revenue Review','/start/':'Start Here',
+    '/service-packages/':'Service Packages','/proposal-request/':'Request a Scoped Proposal',
+    '/privacy/':'Privacy Policy','/terms/':'Terms of Use','/pilot/':'Focused Pilot',
+    '/managed-service/':'Managed Service','/enterprise-review/':'Enterprise Review',
+    '/multi-location/':'Multi-Location Operations','/revenue-playbook/':'Revenue Playbook',
+    '/standards/':'Operating Standards','/readiness/':'Readiness','/implementation/':'Implementation',
+    '/measurement/':'Measurement','/engagement/':'Engagement','/data-practices/':'Data & AI Practices',
+    '/proof-methodology/':'Proof Methodology','/client-readiness/':'Client Readiness',
+    '/integration-readiness/':'Integration Readiness','/service-commitments/':'Service Commitments',
+    '/scope-builder/':'Scope Builder','/pilot-economics/':'Pilot Economics',
+    '/deployment-plan/':'Deployment Plan','/decision-brief/':'Decision Brief',
+    '/pilot-scorecard/':'Pilot Scorecard','/procurement/':'Procurement',
+    '/implementation-roles/':'Implementation Roles','/expansion-decision/':'Expansion Decision',
+    '/transition-plan/':'Transition Plan','/rollout-planner/':'Rollout Planner',
+    '/portfolio-governance/':'Portfolio Governance','/operations-health/':'Operations Health',
+    '/data-lifecycle/':'Data Lifecycle','/review-prep/':'Review Preparation',
+    '/sales-handoff/':'Sales Handoff','/sow-builder/':'Statement of Work Builder',
+    '/inquiry-guide/':'Inquiry Guide','/industries/hvac/':'HVAC',
+    '/industries/plumbing/':'Plumbing','/industries/electrical/':'Electrical',
+    '/industries/roofing/':'Roofing','/industries/restoration/':'Restoration',
+    '/solutions/ai-receptionist/':'AI Receptionist','/solutions/missed-call-recovery/':'Missed-Call Recovery',
+    '/solutions/lead-qualification-booking/':'Lead Qualification & Booking',
+    '/solutions/estimate-recovery/':'Estimate Recovery',
+    '/solutions/customer-reactivation/':'Customer Reactivation'
+  };
+  const labelForPath=p=>{
+    if(labels[p])return labels[p];
+    const specials={ai:'AI',hvac:'HVAC',sow:'SOW',crm:'CRM',faq:'FAQ',url:'URL',roi:'ROI'};
+    const parts=p.split('/').filter(Boolean);
+    const slug=parts[parts.length-1]||'Home';
+    return slug.split('-').map(word=>specials[word]||word.charAt(0).toUpperCase()+word.slice(1)).join(' ');
+  };
+  const serviceConfig={
+    '/solutions/ai-receptionist/':{name:'AI Receptionist for Home Services',serviceType:'AI receptionist and inbound call handling'},
+    '/solutions/missed-call-recovery/':{name:'Missed-Call Recovery',serviceType:'Missed-call recovery and customer follow-up'},
+    '/solutions/lead-qualification-booking/':{name:'Lead Qualification & Booking',serviceType:'Lead qualification and appointment booking'},
+    '/solutions/estimate-recovery/':{name:'Estimate Recovery',serviceType:'Estimate follow-up and recovery'},
+    '/solutions/customer-reactivation/':{name:'Customer Reactivation',serviceType:'Customer reactivation and retention'},
+    '/industries/hvac/':{name:'AI Revenue Operations for HVAC Companies',serviceType:'AI revenue operations for HVAC companies'},
+    '/industries/plumbing/':{name:'AI Revenue Operations for Plumbing Companies',serviceType:'AI revenue operations for plumbing companies'},
+    '/industries/electrical/':{name:'AI Revenue Operations for Electrical Contractors',serviceType:'AI revenue operations for electrical contractors'},
+    '/industries/roofing/':{name:'AI Revenue Operations for Roofing Companies',serviceType:'AI revenue operations for roofing companies'},
+    '/industries/restoration/':{name:'AI Revenue Operations for Restoration Companies',serviceType:'AI revenue operations for restoration companies'},
+    '/revenue-review/':{name:'AI Revenue Operations Review',serviceType:'Revenue operations review and opportunity assessment'},
+    '/pilot/':{name:'AI Revenue Operations Pilot',serviceType:'Managed AI revenue operations pilot'},
+    '/managed-service/':{name:'Managed AI Revenue Operations',serviceType:'Managed AI revenue operations service'},
+    '/enterprise-review/':{name:'Enterprise AI Revenue Operations Review',serviceType:'Enterprise revenue operations assessment'},
+    '/multi-location/':{name:'Multi-Location AI Revenue Operations',serviceType:'Multi-location revenue operations planning and rollout'}
+  };
+  const collectionPaths=['/solutions/','/industries/','/resources/','/service-packages/'];
+  const isCollection=collectionPaths.includes(path);
+  const isFaq=path==='/faq/';
+  const faqQuestions=isFaq?Array.from(document.querySelectorAll('main details')).map(details=>{
+    const summary=details.querySelector('summary');
+    if(!summary)return null;
+    const qNode=summary.cloneNode(true);
+    qNode.querySelectorAll('[aria-hidden="true"]').forEach(node=>node.remove());
+    const question=cleanText(qNode.textContent).replace(/[+＋]\s*$/,'').trim();
+    const answerNode=details.cloneNode(true);
+    answerNode.querySelectorAll('summary').forEach(node=>node.remove());
+    const answer=cleanText(answerNode.textContent);
+    return question&&answer?{'@type':'Question',name:question,acceptedAnswer:{'@type':'Answer',text:answer}}:null;
+  }).filter(Boolean):[];
+
+  const organization={
+    '@type':'Organization','@id':orgId,'name':'Mavenu Ltd. Co.','legalName':'Mavenu Ltd. Co.',
+    'alternateName':'Mavenu','url':siteUrl+'/',
+    'logo':{'@type':'ImageObject','@id':siteUrl+'/#logo','url':siteUrl+'/assets/logo.svg','contentUrl':siteUrl+'/assets/logo.svg'},
+    'image':siteUrl+'/assets/social-card.png','description':orgDescription
+  };
+  const website={
+    '@type':'WebSite','@id':websiteId,'url':siteUrl+'/','name':'Mavenu',
+    'alternateName':'Mavenu Ltd. Co.','publisher':{'@id':orgId},'inLanguage':'en-US'
+  };
+  let pageType='WebPage';
+  if(path==='/about/')pageType='AboutPage';
+  else if(path==='/contact/')pageType='ContactPage';
+  else if(isFaq&&faqQuestions.length)pageType='FAQPage';
+  else if(isCollection)pageType='CollectionPage';
+
+  const page={
+    '@type':pageType,'@id':pageId,'url':pageUrl,'name':cleanText(document.title)||labelForPath(path),
+    'isPartOf':{'@id':websiteId},'publisher':{'@id':orgId},'about':{'@id':orgId},'inLanguage':'en-US'
+  };
+  if(pageDescription)page.description=pageDescription;
+  if(path==='/'||path==='/about/'||path==='/contact/')page.mainEntity={'@id':orgId};
+  if(pageType==='FAQPage')page.mainEntity=faqQuestions;
+
+  const graph=[organization,website,page];
+  const service=serviceConfig[path];
+  if(service){
+    const serviceNode={
+      '@type':'Service','@id':pageUrl+'#service','name':service.name,'url':pageUrl,
+      'serviceType':service.serviceType,'provider':{'@id':orgId},
+      'mainEntityOfPage':{'@id':pageId}
+    };
+    if(pageDescription)serviceNode.description=pageDescription;
+    page.mainEntity={'@id':pageUrl+'#service'};
+    graph.push(serviceNode);
+  }
+
+  const appConfig={
+    '/revenue-opportunity/':{name:'Mavenu Revenue Opportunity Calculator',applicationCategory:'BusinessApplication'},
+    '/workflow-demo/':{name:'Mavenu Workflow Explorer',applicationCategory:'BusinessApplication'}
+  };
+  if(appConfig[path]){
+    const app=appConfig[path];
+    page.mainEntity={'@id':pageUrl+'#application'};
+    const appNode={
+      '@type':'WebApplication','@id':pageUrl+'#application','name':app.name,'url':pageUrl,
+      'applicationCategory':app.applicationCategory,'operatingSystem':'Any',
+      'publisher':{'@id':orgId},'mainEntityOfPage':{'@id':pageId}
+    };
+    if(pageDescription)appNode.description=pageDescription;
+    graph.push(appNode);
+  }
+
+  const collectionPrefix=path==='/solutions/'?'/solutions/':(path==='/industries/'?'/industries/':null);
+  if(collectionPrefix){
+    const seen=new Set();
+    const items=[];
+    Array.from(document.querySelectorAll('main a[href]')).forEach(anchor=>{
+      try{
+        const target=new URL(anchor.href,location.origin);
+        if(target.origin!==siteUrl||!target.pathname.startsWith(collectionPrefix)||target.pathname===path)return;
+        const itemPath=target.pathname.endsWith('/')?target.pathname:target.pathname+'/';
+        if(seen.has(itemPath))return;
+        const card=anchor.closest('.solution-card, .industry-card, article, li');
+        const heading=(card&&card.querySelector('h2,h3,h4'))||anchor.querySelector('h2,h3,h4');
+        const name=cleanText(heading?heading.textContent:anchor.textContent);
+        if(!name||name.length<2)return;
+        seen.add(itemPath);
+        items.push({'@type':'ListItem','position':items.length+1,'item':{'@type':'WebPage','@id':siteUrl+itemPath+'#webpage','url':siteUrl+itemPath,'name':name}});
+      }catch(e){}
+    });
+    if(items.length){
+      const itemListId=pageUrl+'#itemlist';
+      graph.push({'@type':'ItemList','@id':itemListId,'name':labelForPath(path),'itemListOrder':'https://schema.org/ItemListUnordered','numberOfItems':items.length,'itemListElement':items});
+      page.mainEntity={'@id':itemListId};
+    }
+  }
+
+  if(path!=='/'){
+    const segments=path.split('/').filter(Boolean);
+    const crumbs=[{'@type':'ListItem','position':1,'name':'Home','item':siteUrl+'/'}];
+    segments.forEach((segment,index)=>{
+      const crumbPath='/'+segments.slice(0,index+1).join('/')+'/';
+      crumbs.push({'@type':'ListItem','position':crumbs.length+1,'name':labelForPath(crumbPath),'item':siteUrl+crumbPath});
+    });
+    graph.push({'@type':'BreadcrumbList','@id':pageUrl+'#breadcrumb','itemListElement':crumbs});
+  }
+
+  const script=document.createElement('script');
+  script.type='application/ld+json';
+  script.dataset.mavenuSchema='true';
+  script.textContent=JSON.stringify({'@context':'https://schema.org','@graph':graph});
+  document.head.appendChild(script);
+})();
+
+
 (()=>{
   const toggle=document.querySelector('.nav-toggle');
   const nav=document.querySelector('#site-nav');

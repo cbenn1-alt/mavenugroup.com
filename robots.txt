@@ -1,6 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /thank-you/
-Disallow: /privacy/
-Disallow: /terms/
+
+# Keep public noindex pages crawlable so search engines can read their robots meta directives.
 Sitemap: https://mavenu.co/sitemap.xml
