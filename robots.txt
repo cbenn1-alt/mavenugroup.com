@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 
 # Keep public noindex pages crawlable so search engines can read their robots meta directives.
-Sitemap: https://mavenu.co/sitemap.xml
+Sitemap: https://mavenugroup.com/sitemap.xml

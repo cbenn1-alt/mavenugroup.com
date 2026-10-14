@@ -6,9 +6,7 @@
 
 ## 1. Canonical-domain gate
 
-The current source files declare **`https://mavenu.co/`** as canonical. The existing `index.html`, page-level canonical tags, Open Graph URLs, schema block, sitemap, and robots directive use that host. This change therefore keeps schema identifiers, sitemap URLs, and robots aligned to `mavenu.co`; it does **not** silently migrate the site to `mavenugroup.com`.
-
-Before treating `MavenuGroup.com` as the production canonical domain, verify the chosen primary host and redirect behavior, then migrate **all** canonical tags, Open Graph URLs, structured-data IDs, sitemap URLs, robots sitemap directive, hosting-domain settings, and redirects in one release. Do not mix `.co` and `.com` identifiers in the same entity graph.
+MavenuGroup.com (`https://mavenugroup.com/`) is the intended primary domain. Canonical URLs, Open Graph URLs, structured-data IDs, sitemap entries, robots sitemap directive, and hosting configuration must all use this domain. This change updates repository references to `.com`; DNS, hosting custom-domain settings, HTTPS, and redirects must be verified separately before release.
 
 ## 2. Implementation model
 
@@ -107,13 +105,13 @@ The shared script removes legacy JSON-LD and exits on any page whose robots meta
 ## 5. Sitemap and robots policy
 
 - `/sitemap.xml` contains only canonical indexable URLs, including `/privacy/`; no confirmation pages, draft terms, or 404 page.
-- `/robots.txt` allows crawling and points to `https://mavenu.co/sitemap.xml`.
+- `/robots.txt` allows crawling and points to `https://mavenugroup.com/sitemap.xml`.
 - `robots.txt` is a crawl directive, not an access-control mechanism.
 - No `lastmod` timestamps are fabricated.
 
 ## 6. Validation and release gates
 
-1. Confirm the primary domain decision: `mavenu.co` or `mavenugroup.com`.
+1. Confirm the primary domain decision: `mavenugroup.com` or `mavenugroup.com`.
 2. Confirm every public indexable page has one canonical URL and that its host matches the sitemap and Organization/WebSite IDs.
 3. Deploy the branch through the existing release process; do not upload internal documentation or a source ZIP as public site content.
 4. Test representative pages: homepage, About, Contact, FAQ, one solution page, one industry page, calculator, workflow demo, and Privacy Policy.

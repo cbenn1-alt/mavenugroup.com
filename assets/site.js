@@ -94,7 +94,7 @@
     '@type':'Organization','@id':orgId,'name':'Mavenu Ltd. Co.','legalName':'Mavenu Ltd. Co.',
     'alternateName':'Mavenu','url':siteUrl+'/',
     'logo':{'@type':'ImageObject','@id':siteUrl+'/#logo','url':siteUrl+'/assets/logo.svg','contentUrl':siteUrl+'/assets/logo.svg'},
-    'image':siteUrl+'/assets/social-card.png','description':orgDescription
+    'image':siteUrl+'/assets/social-card.svg','description':orgDescription
   };
   const website={
     '@type':'WebSite','@id':websiteId,'url':siteUrl+'/','name':'Mavenu',
