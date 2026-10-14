@@ -3,7 +3,7 @@
 
 Production evidence may count policy publication URLs only when the Privacy and Terms approval references are distinct and neither is substituted with a published policy-page URL. These are self-reported inventory checks, not independently verified legal approval.
 
-# Mavenu.co v116 — Production-site root evidence integrity
+# mavenugroup.com v116 — Production-site root evidence integrity
 
 The public website is preserved: **64 HTML pages, 56 sitemap URLs, and four Netlify forms**. The public-only deployment ZIP excludes internal agency documentation.
 
@@ -291,7 +291,7 @@ Run `python operations/test_approval_reference_quality_v116.py`. Generic statuse
 }
 
 [v116_RELEASE_NOTES.md](https://github.com/user-attachments/files/32975635/v116_RELEASE_NOTES.md)
-# Mavenu.co — v116 release notes
+# mavenugroup.com — v116 release notes
 
 ## Legal approval reference quality
 
@@ -343,6 +343,6 @@ Live Netlify deployment, actual legal approval, four Netlify→HighLevel end-to-
 
 [v116_GO_LIVE_GATE.md](https://github.com/user-attachments/files/32975645/v116_GO_LIVE_GATE.md)
 
-# Mavenu.co — v116 go-live gate
+# mavenugroup.com — v116 go-live gate
 
 **NO-GO / local validation only.** Before authorizing launch, obtain actual Netlify deployment evidence, production DNS/TLS and route checks, separately attributable Privacy and Terms approval records, confirmation of live policy publication, consented test submissions for all four forms with reconciled HighLevel contacts, and a manual keyboard/screen-reader review. Record real references in the production evidence inventory and have an authorized reviewer inspect them. Neither static audits nor populated fields authorize launch.
