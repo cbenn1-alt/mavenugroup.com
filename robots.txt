@@ -1,6 +1,8 @@
 User-agent: *
 Allow: /
 Disallow: /thank-you/
-Disallow: /privacy/
-Disallow: /terms/
-Sitemap: https://mavenu.co/sitemap.xml
+Disallow: /contact-received/
+Disallow: /proposal-received/
+Disallow: /review-received/
+Disallow: /enterprise-received/
+Sitemap: https://mavenugroup.com/sitemap.xml
