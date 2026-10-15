@@ -1,5 +1,8 @@
 User-agent: *
 Allow: /
-
-# Keep public noindex pages crawlable so search engines can read their robots meta directives.
+Disallow: /thank-you/
+Disallow: /contact-received/
+Disallow: /proposal-received/
+Disallow: /review-received/
+Disallow: /enterprise-received/
 Sitemap: https://mavenugroup.com/sitemap.xml
