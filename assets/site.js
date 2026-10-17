@@ -94,7 +94,12 @@
     '@type':'Organization','@id':orgId,'name':'Mavenu Ltd. Co.','legalName':'Mavenu Ltd. Co.',
     'alternateName':'Mavenu','url':siteUrl+'/',
     'logo':{'@type':'ImageObject','@id':siteUrl+'/#logo','url':siteUrl+'/assets/logo.svg','contentUrl':siteUrl+'/assets/logo.svg'},
-    'image':siteUrl+'/assets/social-card.svg','description':orgDescription
+    'image':siteUrl+'/assets/social-card.svg','description':orgDescription,
+    'founder':{'@id':siteUrl+'/cecilio-benn-mercado/#person'}
+  };
+  const founder={
+    '@type':'Person','@id':siteUrl+'/cecilio-benn-mercado/#person','name':'Cecilio Benn-Mercado',
+    'jobTitle':'Founder','url':siteUrl+'/cecilio-benn-mercado/','worksFor':{'@id':orgId}
   };
   const website={
     '@type':'WebSite','@id':websiteId,'url':siteUrl+'/','name':'Mavenu',
@@ -114,7 +119,7 @@
   if(path==='/'||path==='/about/'||path==='/contact/')page.mainEntity={'@id':orgId};
   if(pageType==='FAQPage')page.mainEntity=faqQuestions;
 
-  const graph=[organization,website,page];
+  const graph=[organization,founder,website,page];
   const service=serviceConfig[path];
   if(service){
     const serviceNode={
