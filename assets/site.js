@@ -98,7 +98,7 @@
     'founder':{'@id':siteUrl+'/cecilio-benn-mercado/#person'}
   };
   const founder={
-    '@type':'Person','@id':siteUrl+'/cecilio-benn-mercado/#person','name':'Cecilio Benn-Mercado',
+    '@type':'Person','@id':siteUrl+'/cecilio-benn-mercado/#person','name':'Cecilio Benn',
     'jobTitle':'Founder','url':siteUrl+'/cecilio-benn-mercado/','worksFor':{'@id':orgId}
   };
   const website={

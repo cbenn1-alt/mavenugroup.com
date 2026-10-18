@@ -13,7 +13,7 @@ Build a broad, durable corporate knowledge footprint that consistently describes
 - Search/name variant: **MavenuGroup**
 - Legal name: **Mavenu Ltd. Co.** — confirm against the current official formation record before treating as authoritative.
 - Preferred website: **https://mavenugroup.com/**
-- Founder: **Cecilio Benn-Mercado** — confirm exact public professional name and preferred biography.
+- Founder: **Cecilio Benn** — confirmed 2026-10-18 as the public professional name.
 - General contact: **hello@mavenugroup.com** — confirm mailbox is live before publication.
 - Logo: repository asset at `/assets/logo.svg`; use only if this is the approved current logo.
 - Main category: consulting and commercial advisory; strategy, growth, implementation. Current website also emphasizes managed AI revenue operations for home-service businesses. Decide whether the latter is the lead positioning before broad external profile rollout.
