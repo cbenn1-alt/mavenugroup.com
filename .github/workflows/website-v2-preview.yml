@@ -1,0 +1,32 @@
+name: Corporate website V2 preview audit
+on:
+  pull_request:
+    paths:
+      - 'design/website-v2/**'
+      - '.github/workflows/website-v2-preview.yml'
+  push:
+    branches:
+      - 'feature/website-v2-corporate-redesign'
+    paths:
+      - 'design/website-v2/**'
+      - '.github/workflows/website-v2-preview.yml'
+permissions:
+  contents: read
+jobs:
+  preview-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify preview HTML links and metadata
+        run: python3 design/website-v2/check_site.py
+      - name: Verify client-side JavaScript syntax
+        run: node --check design/website-v2/assets/main.js
+      - name: Block accidental indexing directives
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          pages=list(Path('design/website-v2').rglob('*.html'))
+          assert len(pages)==10, f'Expected 10 pages; found {len(pages)}'
+          assert all('name="robots" content="noindex,nofollow"' in p.read_text() for p in pages)
+          print('Noindex enforced on 10 review pages')
+          PY
