@@ -63,3 +63,5 @@ section{padding:18px}
 #actions button{width:100%}
 #pilot{margin:26px 0}
 }
+
+input[name="_honey"]{display:none!important}

@@ -33,15 +33,16 @@ function render() {
   const rows = [['Location','Fargo, ND'],['Request',service || (handoff ? 'Speak to staff' : 'Awaiting reply')],
     ['Visit',time || 'Unscheduled'],['Status',handoff ? 'Callback needed' : time ? 'Booked in demo' : service ? 'Choosing time' : 'New call']]
   el('details').innerHTML = rows.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')
-  el('next').textContent = handoff ? 'Office task · Call Jordan to review the request before scheduling.'
-    : time ? 'Office task · Review the sample booking and assign a technician.'
+  el('next').innerHTML = handoff ? 'Office task · Call Jordan to review the request before scheduling.'
+    : time ? '<span class="badge">Scripted simulation</span> Office task · Review the sample booking and assign a technician.'
     : service ? 'The receptionist offers two sample openings.' : 'The receptionist will capture the reason for the call here.'
   const actions = el('actions')
   actions.innerHTML = `<small>${done ? 'SIMULATION COMPLETE' : service ? 'YOUR REPLY · 2 OF 2' : 'YOUR REPLY · 1 OF 2'}</small>`
   if (done) {
-    actions.insertAdjacentHTML('beforeend','<a class="pilot" href="#pilot">Request a pilot</a><button>Try again</button><button>View office summary</button>')
-    actions.children[2].onclick = () => {el('reset').click();el('reset').focus()}
-    actions.children[3].onclick = () => document.querySelector('.record').focus()
+    actions.insertAdjacentHTML('beforeend','<a class="pilot" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2K38vC2HoK6PouHGaObkS1LI4xWZ6n4Zr0ae3grMbsDWcgg-PoXC1Hc-ignULRTwsCjSvV44bu">Book a free 15-minute Missed-Call Review</a><a href="#pilot" data-interest="checkup-50">$50 Google Business Profile + website checkup (24–48h)</a><button>Try again</button><button>View office summary</button>')
+    actions.children[3].onclick = () => {el('reset').click();el('reset').focus()}
+    actions.children[4].onclick = () => document.querySelector('.record').focus()
+    wireInterest(actions)
     return
   }
   const choices = service ? ['Tuesday at 10 AM','Thursday at 2 PM'] : trade.slice(2)
@@ -60,3 +61,16 @@ function render() {
   })
 }
 start(0)
+
+// A1-05: $50 checkup interest is captured distinctly in the submission.
+function wireInterest(root) {
+  root.querySelectorAll('[data-interest]').forEach(a => {
+    a.onclick = () => {
+      const sel = document.querySelector('select[name="interest_type"]')
+      if (sel) sel.value = a.dataset.interest
+      const note = document.getElementById('interest-note')
+      if (note) note.textContent = 'You selected: $50 Google Business Profile + website checkup (24–48h). No payment is taken on this form.'
+    }
+  })
+}
+wireInterest(document)
